@@ -20,6 +20,7 @@ import { useSwipeable } from '@/hooks/use-swipeable'
 export function TacticalBlogMobile() {
   const {
     currentTime,
+    pieces,
     sortedPieces,
     selectedPiece,
     selectedPieceId,
@@ -41,9 +42,22 @@ export function TacticalBlogMobile() {
     registerChatInput,
     focusChatInput,
     aiEnabled,
+    selectedMood,
+    setSelectedMood,
+    pinnedCount,
     themeMode,
     setThemeMode,
   } = useTacticalBlogContext()
+
+  const moodCounts = useMemo(() => {
+    const counts: Record<string, number> = { all: pieces.length }
+    for (const piece of pieces) {
+      for (const mood of piece.mood) {
+        counts[mood] = (counts[mood] ?? 0) + 1
+      }
+    }
+    return counts
+  }, [pieces])
 
   const isLight = themeMode === 'light'
 
@@ -232,7 +246,10 @@ export function TacticalBlogMobile() {
         <div className={isLight ? 'dashboard-light' : ''}>
           <div className={styles.statusBar}>
             <div className={styles.statusLeft}>
-              <span className={styles.statusLogo}>TONI.LTD</span>
+              <div className={styles.statusBrand}>
+                <span className={styles.statusLogo}>TONI.LTD</span>
+                <span className={styles.statusTagline}>field notes</span>
+              </div>
             </div>
             <div className={styles.statusRight}>
               <span>{currentTime}</span>
@@ -265,9 +282,20 @@ export function TacticalBlogMobile() {
         <div className={styles.statusBar}>
           <div className={styles.statusLeft}>
             <span className={styles.statusDot} />
-            <span className={styles.statusLogo}>TONI.LTD</span>
+            <div className={styles.statusBrand}>
+              <span className={styles.statusLogo}>TONI.LTD</span>
+              <span className={styles.statusTagline}>field notes</span>
+            </div>
           </div>
           <div className={styles.statusRight}>
+            <button
+              type="button"
+              className={styles.statusTheme}
+              onClick={() => setThemeMode(isLight ? 'dark' : 'light')}
+              aria-label={isLight ? 'Switch to dark theme' : 'Switch to light theme'}
+            >
+              {isLight ? '☀' : '☾'}
+            </button>
             <span>{currentTime}</span>
             <span>{pieceCounter}</span>
           </div>
@@ -333,6 +361,10 @@ export function TacticalBlogMobile() {
           isOpen={isNavSheetOpen}
           onClose={handleCloseNavSheet}
           onSelect={handlePieceSelect}
+          selectedMood={selectedMood}
+          onMoodChange={setSelectedMood}
+          moodCounts={moodCounts}
+          pinnedCount={pinnedCount}
         />
         <InfoSheet piece={selectedPiece} isOpen={isInfoOpen} onClose={handleCloseInfo} />
         <ChatSheet

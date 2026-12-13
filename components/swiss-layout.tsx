@@ -36,9 +36,10 @@ export function SwissLayout() {
     <div className="h-[100svh] w-full overflow-hidden">
       <RedThread />
       <CornerMark />
-      <div className="grid h-full" style={{ gridTemplateColumns: '240px 1fr' }}>
+      <div className="grid h-full" style={{ gridTemplateColumns: '272px 1fr' }}>
         <Sidebar />
-        <main className="flex flex-col overflow-hidden bg-bg">
+        <main className="relative flex flex-col overflow-hidden bg-bg">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,var(--accent-muted),transparent_45%)] opacity-60" />
           {selectedPieceId ? <PieceReader /> : <PieceIndex />}
         </main>
       </div>

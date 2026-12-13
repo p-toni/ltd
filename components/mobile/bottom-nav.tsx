@@ -15,7 +15,7 @@ interface NavConfig {
 }
 
 const NAV_ITEMS: NavConfig[] = [
-  { id: 'list', label: 'LIST', icon: '≡' },
+  { id: 'list', label: 'INDEX', icon: '≡' },
   { id: 'read', label: 'READ', icon: '¶' },
   { id: 'agent', label: 'CHAT', icon: '/' },
   { id: 'info', label: 'INFO', icon: 'i' },

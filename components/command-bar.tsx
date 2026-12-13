@@ -152,7 +152,7 @@ export function CommandBar() {
         <button
           type="button"
           onClick={open}
-          className="fixed bottom-6 right-6 w-12 h-12 bg-accent text-white flex items-center justify-center z-40 hover:scale-105 hover:shadow-lg hover:shadow-accent/20 transition-all duration-200"
+          className="command-bar-fab fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center bg-accent text-white shadow-lg shadow-black/20"
           aria-label="Open command bar"
         >
           <span className="font-mono text-lg font-bold">/</span>
@@ -166,7 +166,7 @@ export function CommandBar() {
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/60"
           onClick={(e) => { if (e.target === overlayRef.current) close() }}
         >
-          <div className="command-bar-enter w-full max-w-[640px] max-h-[60vh] mx-4 flex flex-col border border-border-strong bg-surface-raised">
+          <div className="command-bar-panel w-full max-w-[640px] max-h-[60vh] mx-4 flex flex-col border border-border-strong bg-surface-raised">
             {/* Header */}
             <header className="flex items-center justify-between px-4 h-10 border-b border-border shrink-0">
               <span className="font-mono text-[11px] uppercase tracking-[0.04em] text-text-tertiary">AGENT</span>
@@ -174,14 +174,14 @@ export function CommandBar() {
                 <button
                   type="button"
                   onClick={() => setShowSettings(!showSettings)}
-                  className="font-mono text-[11px] text-text-tertiary hover:text-text uppercase tracking-[0.04em]"
+                  className="ui-press font-mono text-[11px] text-text-tertiary hover:text-text uppercase tracking-[0.04em]"
                 >
                   {showSettings ? 'HIDE' : 'SETTINGS'}
                 </button>
                 <button
                   type="button"
                   onClick={close}
-                  className="text-text-tertiary hover:text-text text-lg leading-none"
+                  className="ui-press text-text-tertiary hover:text-text text-lg leading-none"
                   aria-label="Close command bar"
                 >
                   ×
@@ -254,7 +254,7 @@ export function CommandBar() {
                   <button
                     type="submit"
                     disabled={isChatLoading}
-                    className="px-4 py-2 bg-accent text-white font-mono text-[11px] uppercase tracking-[0.04em] disabled:opacity-50"
+                    className="ui-press px-4 py-2 bg-accent text-white font-mono text-[11px] uppercase tracking-[0.04em] disabled:opacity-50 disabled:active:transform-none"
                   >
                     Send
                   </button>

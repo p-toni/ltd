@@ -34,7 +34,10 @@ export function InfoSheet({ piece, isOpen, onClose }: InfoSheetProps) {
           <div className={styles.infoHandleBar} />
         </div>
         <header className={styles.infoHeader}>
-          <span>INFO</span>
+          <div className={styles.infoHeaderText}>
+            <span className={styles.infoKicker}>This piece</span>
+            <span className={styles.infoTitle}>Info</span>
+          </div>
           <button type="button" className={styles.infoClose} onClick={onClose} aria-label="Close info">
             ×
           </button>
